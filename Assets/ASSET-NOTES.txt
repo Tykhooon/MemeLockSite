@@ -1,0 +1,11 @@
+MemeLock image assets
+
+Already included:
+- mamelock_banner.png (trimmed from the phone mockup supplied in chat)
+
+Add or replace these PNG files in this folder when available:
+- logo.png       (used in header/footer and as favicon)
+- shybear.png    (first challenge card)
+- liedetector.png (second challenge card)
+
+The website currently shows designed fallbacks for missing logo/challenge art. Replace the files using these exact names; no HTML changes are needed.
