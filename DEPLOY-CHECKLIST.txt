@@ -1,0 +1,15 @@
+MEMELOCK — PRE-PUBLICATION CHECKLIST
+
+[ ] Add a monitored support/privacy email and replace all email placeholders.
+[ ] Verify the actual Apple device / iCloud / CloudKit storage implementation against the Privacy Policy.
+[ ] Verify App Store age rating (Apple rating questionnaire), intended audience and child privacy / parental consent requirements. “0+” is not an App Store rating.
+[ ] Confirm weekly and annual subscription products, storefront prices, durations, renewals and trials in App Store Connect.
+[ ] Confirm no analytics, advertising, attribution, crash-reporting or other third-party SDKs are present.
+[ ] Verify exact Screen Time permissions and App Tracking Transparency declarations.
+[ ] Confirm Apple's Standard EULA or Custom EULA selection.
+[ ] Review legal text with an Italian/EU privacy and consumer-law professional.
+[ ] Replace assets/hero-phone.svg with the final app screenshot/illustration.
+[ ] Upload the contents of memelock-site to the repository root (index.html must be at root).
+[ ] Enable GitHub Pages: Settings > Pages > Deploy from a branch > main > /(root).
+[ ] Test home, privacy, terms, refunds and all links on mobile and desktop.
+[ ] Enable Enforce HTTPS when available.
