@@ -19,9 +19,9 @@
         <span class="brand-fallback" hidden>ML</span><span>MEMELOCK</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#how-it-works">How it works</a><a href="#challenges">Challenges</a><a href="#privacy">Privacy</a><a class="nav-cta" href="#questions">Email support ↗</a>
+        <a href="#how-it-works">How it works</a><a href="#challenges">Challenges</a><a href="#privacy">Privacy</a><a class="nav-cta" href="support/">Support ↗</a>
       </nav>
-      <details class="mobile-nav"><summary>Menu ☰</summary><nav class="mobile-menu" aria-label="Mobile navigation"><a href="#how-it-works">How it works</a><a href="#challenges">Challenges</a><a href="#privacy">Privacy</a><a href="#questions">Email support</a></nav></details>
+      <details class="mobile-nav"><summary>Menu ☰</summary><nav class="mobile-menu" aria-label="Mobile navigation"><a href="#how-it-works">How it works</a><a href="#challenges">Challenges</a><a href="#privacy">Privacy</a><a href="support/">Support</a></nav></details>
     </div>
   </header>
 
@@ -89,7 +89,7 @@
     <section class="privacy-band" id="privacy">
       <div class="wrap privacy-band-inner">
         <h2>Less data.<br>More brain cells.</h2>
-        <div><p>MemeLock is designed without a developer-run user database or advertising tracker. The age-range question shown during onboarding is not saved. Apple services support the app's account-linked features and App Store billing. The website links directly to our support email. Your email provider handles any message you choose to send.</p><a href="privacy.html">Read the Privacy Policy →</a></div>
+        <div><p>MemeLock is designed without a developer-run user database or advertising tracker. The age-range question shown during onboarding is not saved. Apple services support the app's account-linked features and App Store billing. The website provides a support form for bug reports and feature suggestions. Support submissions are processed through Netlify Forms.</p><a href="privacy.html">Read the Privacy Policy →</a></div>
       </div>
     </section>
 
@@ -111,8 +111,7 @@
         <div class="contact-card">
           <div class="section-kicker">Straight to the inbox</div>
           <h2>Have questions or suggestions?</h2>
-          <p class="contact-copy">Send them directly to MemeLock's support email:</p>
-          <a class="contact-email-link" href="mailto:support@memelock.com">support@memelock.com <span aria-hidden="true">↗</span></a>
+          <p class="contact-copy">Report a bug or suggest a feature on our <a href="support/">MemeLock Support page</a>.</p>
         </div>
       </div>
     </section>
@@ -125,11 +124,25 @@
           <a class="brand" href="index.html" aria-label="MemeLock home"><img class="brand-logo" src="Assets/memelock_logo.png" alt="MemeLock logo" width="42" height="42" onerror="this.hidden=true; this.nextElementSibling.hidden=false;"><span class="brand-fallback" hidden>ML</span><span>MEMELOCK</span></a>
           <p>MemeLock – Weaponize your brainrot addiction</p>
         </div>
-        <nav class="footer-links" aria-label="Footer navigation"><a href="#how-it-works">How it works</a><a href="#challenges">Challenges</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="refunds.html">Refund Policy</a></nav>
+        <nav class="footer-links" aria-label="Footer navigation"><a href="#how-it-works">How it works</a><a href="#challenges">Challenges</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="refunds.html">Refund Policy</a><a href="support/">Support</a></nav>
       </div>
       <div class="footer-bottom"><span>© <span id="year">2026</span> MemeLock. All rights reserved.</span></div>
     </div>
   </footer>
+
+  <!-- Netlify Forms schema: required for native iOS URL-encoded POST submissions. -->
+  <form name="memelock-feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="memelock-feedback" />
+    <p hidden>
+      <label>Don't fill this out: <input name="bot-field" /></label>
+    </p>
+    <input type="text" name="type" />
+    <input type="email" name="email" />
+    <textarea name="message"></textarea>
+    <input type="text" name="app_version" />
+    <input type="text" name="ios_version" />
+    <input type="text" name="device_model" />
+  </form>
 
 </body>
 </html>
