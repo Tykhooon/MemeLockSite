@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf7ff">
+  <meta name="description" content="Contact MemeLock support. Report a bug or suggest a feature.">
+  <title>MemeLock Support</title>
+  <link rel="icon" type="image/png" href="../Assets/memelock_logo.png?v=2">
+  <link rel="apple-touch-icon" href="../Assets/memelock_logo.png?v=2">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap navbar">
+      <a class="brand" href="../index.html" aria-label="MemeLock home">
+        <img class="brand-logo" src="../Assets/memelock_logo.png" alt="MemeLock logo" width="42" height="42" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+        <span class="brand-fallback" hidden>ML</span><span>MEMELOCK</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="../index.html#how-it-works">How it works</a>
+        <a href="../index.html#challenges">Challenges</a>
+        <a href="../privacy.html">Privacy</a>
+        <a class="nav-cta" href="./">Support ↗</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menu ☰</summary>
+        <nav class="mobile-menu" aria-label="Mobile navigation">
+          <a href="../index.html">Home</a><a href="../privacy.html">Privacy</a><a href="./">Support</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" class="support-main">
+    <div class="wrap">
+      <section class="support-card">
+        <div class="section-kicker">MemeLock help desk</div>
+        <h1>How can we help?</h1>
+        <p class="support-intro">Send a bug report or suggest a feature. Include enough detail for us to understand what happened or what you would like to see.</p>
+
+        <form class="contact-form" name="memelock-feedback" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="memelock-feedback-form">
+          <input type="hidden" name="form-name" value="memelock-feedback">
+          <div class="honeypot" aria-hidden="true">
+            <label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <label>
+            <span class="field-label">What is this about?</span>
+            <select name="type" required>
+              <option value="bug_report">Bug report</option>
+              <option value="feature_suggestion">Feature suggestion</option>
+            </select>
+          </label>
+
+          <label>
+            <span class="field-label">Your email</span>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+
+          <label>
+            <span class="field-label">Message</span>
+            <textarea name="message" minlength="15" required placeholder="Describe the issue or feature you have in mind (at least 15 characters)."></textarea>
+          </label>
+
+          <input type="hidden" name="app_version" value="">
+          <input type="hidden" name="ios_version" value="">
+          <input type="hidden" name="device_model" value="">
+          <input type="hidden" name="screen_time_status" value="">
+
+          <button class="button button-primary" type="submit" id="support-submit">Send message ↗</button>
+          <p class="support-status" id="support-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="support-email">You can also email <a href="mailto:support@memelock.com">support@memelock.com</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="../index.html" aria-label="MemeLock home">
+            <img class="brand-logo" src="../Assets/memelock_logo.png" alt="MemeLock logo" width="42" height="42" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+            <span class="brand-fallback" hidden>ML</span><span>MEMELOCK</span>
+          </a>
+          <p>MemeLock – Weaponize your brainrot addiction</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="../index.html">Home</a><a href="../privacy.html">Privacy Policy</a>
+          <a href="../terms.html">Terms of Use</a><a href="../refunds.html">Refund Policy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom"><span>© 2026 MemeLock. All rights reserved.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const form = document.getElementById('memelock-feedback-form');
+      const status = document.getElementById('support-status');
+      const submit = document.getElementById('support-submit');
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        status.textContent = 'Sending your message…';
+        status.className = 'support-status';
+        submit.disabled = true;
+
+        try {
+          const response = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(new FormData(form)).toString()
+          });
+          if (!response.ok) throw new Error('Submission failed');
+
+          status.textContent = 'Thanks — your message has been sent to MemeLock Support.';
+          status.className = 'support-status success';
+          form.reset();
+        } catch (error) {
+          status.textContent = 'Sorry, your message could not be sent. Please try again or email support@memelock.com.';
+          status.className = 'support-status error';
+        } finally {
+          submit.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
