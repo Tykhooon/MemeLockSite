@@ -130,18 +130,16 @@
     </div>
   </footer>
 
-  <!-- Netlify Forms schema: required for native iOS URL-encoded POST submissions. -->
   <form name="memelock-feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
     <input type="hidden" name="form-name" value="memelock-feedback" />
-    <p hidden>
-      <label>Don't fill this out: <input name="bot-field" /></label>
-    </p>
+    <input type="text" name="bot-field" />
     <input type="text" name="type" />
     <input type="email" name="email" />
     <textarea name="message"></textarea>
     <input type="text" name="app_version" />
     <input type="text" name="ios_version" />
     <input type="text" name="device_model" />
+    <input type="text" name="screen_time_status" />
   </form>
 
 </body>
